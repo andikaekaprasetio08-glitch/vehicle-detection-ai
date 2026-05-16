@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Video Detection</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container{
+            width: 90%;
+            max-width: 1300px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .navbar{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .logo{
+            font-size: 28px;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        .back-btn{
+            text-decoration: none;
+            color: white;
+            background: rgba(255,255,255,0.1);
+            padding: 12px 22px;
+            border-radius: 14px;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover{
+            background: rgba(56,189,248,0.2);
+        }
+
+        .hero{
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .hero h1{
+            font-size: 52px;
+            margin-bottom: 15px;
+        }
+
+        .hero p{
+            color: #cbd5e1;
+            font-size: 18px;
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .upload-card{
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 45px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            margin-bottom: 45px;
+        }
+
+        .custom-upload{
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+            cursor: pointer;
+        }
+
+        .custom-upload input{
+            display: none;
+        }
+
+        .upload-box{
+            width: 100%;
+            max-width: 600px;
+            padding: 45px;
+            border: 2px dashed rgba(255,255,255,0.25);
+            border-radius: 22px;
+            transition: 0.3s;
+            background: rgba(255,255,255,0.03);
+        }
+
+        .upload-box:hover{
+            border-color: #38bdf8;
+            background: rgba(56,189,248,0.08);
+        }
+
+        .upload-icon{
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .upload-text{
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .upload-subtext{
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        .selected-file{
+            margin-top: 18px;
+            color: #38bdf8;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        button{
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            color: white;
+            border: none;
+            padding: 15px 38px;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(37,99,235,0.4);
+        }
+
+        button:hover{
+            transform: translateY(-3px);
+            opacity: 0.95;
+        }
+
+        .loading{
+            display: none;
+            margin-top: 25px;
+            color: #38bdf8;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .spinner{
+            width: 30px;
+            height: 30px;
+            border: 4px solid rgba(255,255,255,0.2);
+            border-top: 4px solid #38bdf8;
+            border-radius: 50%;
+            margin: 15px auto;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin{
+
+            0%{
+                transform: rotate(0deg);
+            }
+
+            100%{
+                transform: rotate(360deg);
+            }
+
+        }
+
+        .result-card{
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .result-card h2{
+            margin-bottom: 22px;
+            font-size: 30px;
+        }
+
+        video{
+            width: 100%;
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .footer{
+            text-align: center;
+            margin-top: 50px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        @media(max-width: 768px){
+
+            .hero h1{
+                font-size: 40px;
+            }
+
+            .upload-card{
+                padding: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="navbar">
+
+            <div class="logo">
+                Vehicle Detection AI
+            </div>
+
+            <a href="/" class="back-btn">
+                ← Back to Image Detection
+            </a>
+
+        </div>
+
+        <div class="hero">
+
+            <h1>Video Vehicle Detection</h1>
+
+            <p>
+                Upload traffic videos for AI vehicle detection and realtime vehicle analysis using YOLOv8.
+            </p>
+
+        </div>
+
+        <div class="upload-card">
+
+            <form method="POST" enctype="multipart/form-data" onsubmit="showLoading()">
+
+                <label class="custom-upload">
+
+                    <input type="file" name="video" id="videoInput" required>
+
+                    <div class="upload-box">
+
+                        <div class="upload-icon">
+                            🎥
+                        </div>
+
+                        <div class="upload-text">
+                            Upload Traffic Video
+                        </div>
+
+                        <div class="upload-subtext">
+                            AVI, MP4 supported
+                        </div>
+
+                        <div class="selected-file" id="selectedVideo">
+                            No video selected
+                        </div>
+
+                    </div>
+
+                </label>
+
+                <br>
+
+                <button type="submit">
+                    Process Video
+                </button>
+
+            </form>
+
+            <div class="loading" id="loading">
+
+                <div class="spinner"></div>
+
+                AI Processing Video Detection...
+
+            </div>
+
+        </div>
+
+        {% if result_video %}
+
+        <div class="result-card">
+
+            <h2>Detection Result</h2>
+
+            <video controls>
+
+                <source src="{{ url_for('static', filename='video_results/' + result_video) }}" type="video/mp4">
+
+            </video>
+
+        </div>
+
+        {% endif %}
+
+        <div class="footer">
+            © 2026 Vehicle Detection System | YOLOv8 • OpenCV • Flask
+        </div>
+
+    </div>
+
+<script>
+
+    document.getElementById('videoInput').addEventListener('change', function(){
+
+        const fileName = this.files[0]?.name || 'No video selected';
+
+        document.getElementById('selectedVideo').innerText = fileName;
+
+    });
+
+    function showLoading(){
+
+        document.getElementById('loading').style.display = 'block';
+
+    }
+
+</script>
+
+</body>
+</html>

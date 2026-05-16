@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Live Camera Detection</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container{
+            width: 90%;
+            max-width: 1400px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .navbar{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .logo{
+            font-size: 28px;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        .back-btn{
+            text-decoration: none;
+            color: white;
+            background: rgba(255,255,255,0.1);
+            padding: 12px 22px;
+            border-radius: 14px;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover{
+            background: rgba(56,189,248,0.2);
+        }
+
+        .hero{
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero h1{
+            font-size: 52px;
+            margin-bottom: 15px;
+        }
+
+        .hero p{
+            color: #cbd5e1;
+            font-size: 18px;
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        .camera-card{
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 28px;
+            padding: 30px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        .camera-header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .camera-title{
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .live-badge{
+            background: #ef4444;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse{
+
+            0%{
+                opacity: 1;
+            }
+
+            50%{
+                opacity: 0.5;
+            }
+
+            100%{
+                opacity: 1;
+            }
+
+        }
+
+        .camera-stream{
+            width: 100%;
+            border-radius: 22px;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .info-grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .info-card{
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 22px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .info-card:hover{
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+
+        .info-icon{
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .info-title{
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .info-desc{
+            color: #cbd5e1;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .footer{
+            text-align: center;
+            margin-top: 45px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        @media(max-width: 768px){
+
+            .hero h1{
+                font-size: 40px;
+            }
+
+            .camera-header{
+                flex-direction: column;
+                gap: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="navbar">
+
+            <div class="logo">
+                Vehicle Detection AI
+            </div>
+
+            <a href="/" class="back-btn">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+        <div class="hero">
+
+            <h1>Live Camera Detection</h1>
+
+            <p>
+                Realtime AI vehicle detection using webcam and YOLOv8 computer vision technology.
+            </p>
+
+        </div>
+
+        <div class="camera-card">
+
+            <div class="camera-header">
+
+                <div class="camera-title">
+                    AI Traffic Monitoring Camera
+                </div>
+
+                <div class="live-badge">
+                    🔴 LIVE
+                </div>
+
+            </div>
+
+            <img
+                src="{{ url_for('video_feed') }}"
+                class="camera-stream"
+            >
+
+        </div>
+
+        <div class="info-grid">
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    🚗
+                </div>
+
+                <div class="info-title">
+                    Vehicle Detection
+                </div>
+
+                <div class="info-desc">
+                    AI automatically detects vehicles in realtime using YOLOv8.
+                </div>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    ⚡
+                </div>
+
+                <div class="info-title">
+                    Realtime Processing
+                </div>
+
+                <div class="info-desc">
+                    Live camera stream processed instantly using computer vision.
+                </div>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    🎯
+                </div>
+
+                <div class="info-title">
+                    Smart Monitoring
+                </div>
+
+                <div class="info-desc">
+                    Advanced AI monitoring system for traffic surveillance.
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            © 2026 Vehicle Detection System | Live AI Camera Detection
+        </div>
+
+    </div>
+
+</body>
+</html>
